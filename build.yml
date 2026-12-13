@@ -1,0 +1,42 @@
+name: Build Predictor + Loot Bubble
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: [self-hosted, Windows, X64]
+    env:
+      GamePath: ${{ vars.STARDEW_GAME_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+      - name: Validate game references
+        shell: pwsh
+        run: |
+          if (-not $env:GamePath) { throw 'Set repository variable STARDEW_GAME_PATH to the Stardew Valley folder on this self-hosted runner.' }
+          if (-not (Test-Path (Join-Path $env:GamePath 'Stardew Valley.dll'))) { throw "Stardew Valley.dll not found under GamePath=$env:GamePath" }
+          if (-not (Test-Path (Join-Path $env:GamePath 'StardewModdingAPI.dll'))) { throw 'StardewModdingAPI.dll not found. Install matching SMAPI first.' }
+      - name: Restore and build Predictor suite
+        run: dotnet build .\SW_Predictor-main\Predictor.sln -c Release -p:GamePath="${{ vars.STARDEW_GAME_PATH }}"
+      - name: Build Loot Bubble
+        run: dotnet build .\LootBubble\LootBubble.csproj -c Release -p:GamePath="${{ vars.STARDEW_GAME_PATH }}"
+      - name: Stage Loot Bubble output
+        shell: pwsh
+        run: |
+          $out = Join-Path $PWD 'artifact\LootBubble'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item '.\LootBubble\bin\Release\net6.0\*' $out -Recurse -Force
+          Copy-Item '.\LootBubble\manifest.json' $out -Force
+          if (Test-Path '.\LootBubble\i18n') { Copy-Item '.\LootBubble\i18n' $out -Recurse -Force }
+          $predictorOut = '.\SW_Predictor-main\Predictor\bin\Release\net6.0\result'
+          if (Test-Path $predictorOut) { Copy-Item (Join-Path $predictorOut '*') (Join-Path $PWD 'artifact\Predictor-rebuilt') -Recurse -Force }
+          else { Write-Warning 'Predictor packaging folder was not produced by the upstream build target; inspect Predictor project output before installing.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LootBubble-source-build
+          path: artifact

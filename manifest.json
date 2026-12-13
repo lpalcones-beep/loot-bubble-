@@ -1,0 +1,79 @@
+{
+  "Name": "Loot Bubble",
+  "Author": "OpenAI",
+  "Version": "1.0.0-alpha.1",
+  "Description": "Vanilla-style prediction bubbles for world objects using live contexts from Predictor.",
+  "UniqueID": "OpenAI.LootBubble",
+  "EntryDll": "LootBubble.dll",
+  "MinimumApiVersion": "4.0.0",
+  "Dependencies": [
+    {
+      "UniqueID": "JoXW.Predictor",
+      "IsRequired": true
+    },
+    {
+      "UniqueID": "JoXW.PredictorMineablePatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorBreakableContainerPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorBushPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorCrabPotPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorCropPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorDigSpotPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorGarbageCanPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorPanningPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorSeedMakerPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorSeedPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorSpawnedPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorTillablePatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorTreePatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorFishingPatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorGeodePatch",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "JoXW.PredictorMinigamesPatch",
+      "IsRequired": false
+    }
+  ]
+}
